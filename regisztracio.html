@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reg.css">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h2>Regisztráció</h2>
+        <label for="email">Email cím</label><br>
+        <input type="text" id="email"><br>
+        <label for="jelszo1">Jelszó</label><br>
+        <input type="password" id="jelszo1"><br>
+        <label for="jelszo2">Jelszó mégegyszer</label><br>
+        <input type="password" id="jelszo2"><br>
+        <button id="gomb">Regisztráció</button>
+    </div>
+
+    <script>
+        const gomb = document.getElementById("gomb");
+        gomb.addEventListener("click", () => {
+            const email = document.getElementById("email").value;
+            const jelszo1 = document.getElementById("jelszo1").value;
+            const jelszo2 = document.getElementById("jelszo2").value;
+            let utsoPont = email.lastIndexOf('.') + 1;
+            if (!email.includes('@') || !email.includes('.') || email.split(".")[-1].length > 3 || email.split(".")[-1].length < 2){
+                alert("Az email cím hibás!")
+            }
+            else if (jelszo1 == null && jelszo2 == null){
+                alert("Adjon meg jelszót!")
+            }
+            else if (jelszo1 != jelszo2){
+                alert("A jelszavak nem egyeznek!")
+            }
+            else{
+                alert("Sikeres regisztráció!")
+            }
+        })
+    </script>
+</body>
+</html>
